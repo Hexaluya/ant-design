@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlueYard Landing Replica - Vue 3</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  </head>
+  <body>
+    <div id="app">
+      <header class="site-header" :class="{ solid: scrollY > 20 }">
+        <div class="logo">BLUEYARD</div>
+        <nav>
+          <a v-for="item in navItems" :key="item" href="#">{{ item }}</a>
+        </nav>
+        <button class="menu-btn" @click="menuOpen = !menuOpen">菜单</button>
+      </header>
+
+      <transition name="fade-slide">
+        <aside v-if="menuOpen" class="mobile-menu" @click="menuOpen = false">
+          <a v-for="item in navItems" :key="item" href="#">{{ item }}</a>
+        </aside>
+      </transition>
+
+      <main>
+        <section class="hero" @mousemove="onHeroMouseMove">
+          <div class="hero-bg" :style="heroStyle"></div>
+          <div class="hero-content">
+            <p>venture capital</p>
+            <h1>Backing the companies that redefine the future.</h1>
+            <button>Explore Portfolio</button>
+          </div>
+        </section>
+
+        <section class="section intro reveal" :class="{ shown: reveal.intro }" ref="introRef">
+          <h2>BlueYard 式沉浸叙事布局</h2>
+          <p>
+            该页面使用 Vue 3 组件化思路重建：大幅留白、精细字体层级、卡片悬停动效、滚动进入动画、以及轻微视差背景。
+          </p>
+        </section>
+
+        <section class="section portfolio">
+          <h2>Portfolio Highlights</h2>
+          <div class="card-grid">
+            <article
+              v-for="card in cards"
+              :key="card.name"
+              class="company-card reveal"
+              :class="{ shown: visibleCards.includes(card.name) }"
+              :ref="el => registerCard(el, card.name)"
+            >
+              <div class="dot"></div>
+              <h3>{{ card.name }}</h3>
+              <p>{{ card.desc }}</p>
+              <span>{{ card.tag }}</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="section timeline">
+          <h2>How We Partner</h2>
+          <div class="timeline-line"></div>
+          <div class="timeline-item" v-for="(item, index) in timeline" :key="item.title">
+            <strong>{{ String(index + 1).padStart(2, '0') }}</strong>
+            <div>
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.text }}</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>© 2026 Blueyard-style concept page · Built with Vue 3</p>
+      </footer>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
